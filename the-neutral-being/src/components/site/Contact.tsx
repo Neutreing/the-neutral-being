@@ -71,7 +71,7 @@ export function Contact() {
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="max-w-3xl">
           <p className="eyebrow flex items-center gap-3 text-muted-foreground">
-            <span className="text-foreground">05</span>
+            <span className="text-foreground">06</span>
             <span className="h-px w-10 bg-foreground/30" />
             Contact
           </p>
