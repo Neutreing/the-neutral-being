@@ -1,12 +1,13 @@
-import { BookOpen } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
+import { COVERS, COVER_STRIP, driveThumb } from "@/content/books";
 import { LANGUAGES } from "@/content/studio";
 
 import { Portrait } from "./Portrait";
 
 import { Reveal } from "./Reveal";
 
-const BOOKS = ["Synthetic Heart", "Blood Oath", "Naa Dede"];
+const STRIP = COVER_STRIP.map((t) => COVERS.find((c) => c.title === t)!).filter(Boolean);
 
 export function About() {
   return (
@@ -83,17 +84,25 @@ export function About() {
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   The publishing arm. Ghostwriting, editing, covers and audiobooks.
                 </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {BOOKS.map((book) => (
-                    <li
-                      key={book}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-semibold italic"
-                    >
-                      <BookOpen className="size-3.5" />
-                      {book}
+                <ul className="mt-5 flex -space-x-3">
+                  {STRIP.map((c) => (
+                    <li key={c.title}>
+                      <img
+                        src={driveThumb(c.ids[0]!, 200)}
+                        alt={c.title}
+                        loading="lazy"
+                        className="h-24 w-16 rounded-md border-2 border-card object-cover shadow-card"
+                      />
                     </li>
                   ))}
                 </ul>
+                <a
+                  href="/writing"
+                  className="mt-5 inline-flex items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline"
+                >
+                  See the covers and samples
+                  <ArrowUpRight className="size-4" />
+                </a>
               </div>
             </Reveal>
           </div>

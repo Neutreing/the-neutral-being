@@ -13,6 +13,8 @@ import {
 import { CONTACT, VIDEOS } from "@/content/studio";
 import { cn } from "@/lib/utils";
 
+import { AudioShelf } from "./AudioShelf";
+import { BookShelf, SampleList } from "./BookShelf";
 import { Footer } from "./Footer";
 import { Nav } from "./Nav";
 import { Reveal } from "./Reveal";
@@ -119,11 +121,23 @@ export function CraftPage({ slug }: { slug: CraftSlug }) {
             <SectionHeading
               index={craft.index}
               eyebrow="Selected Work"
-              title={slug === "brand" ? "Marks and systems." : "Press play."}
+              title={
+                slug === "brand"
+                  ? "Marks and systems."
+                  : slug === "writing"
+                    ? "On the shelf."
+                    : slug === "audio"
+                      ? "Press play."
+                      : "Press play."
+              }
               intro={
                 slug === "brand"
                   ? "Each card opens the project folder with the full files."
-                  : slug === "motion"
+                  : slug === "writing"
+                    ? "Covers designed for these books. Click a cover to see it large, with alternate versions where there are any."
+                    : slug === "audio"
+                      ? "Listen here. Chapters load when you press them."
+                      : slug === "motion"
                     ? "Motion pieces play here. The folders hold the rest of the archive."
                     : "Commercial, sports, social and music. Click any piece to watch."
               }
@@ -139,6 +153,23 @@ export function CraftPage({ slug }: { slug: CraftSlug }) {
                     <FolderGrid items={MOTION_FOLDERS} />
                   </div>
                 </div>
+              ) : slug === "writing" ? (
+                <div className="space-y-24">
+                  <BookShelf />
+                  <div>
+                    <SectionHeading
+                      index={`${craft.index}.1`}
+                      eyebrow="Writing"
+                      title="Read the pages."
+                      intro="Chapters, short fiction and outlines. Each one opens as a PDF or document."
+                    />
+                    <div className="mt-12">
+                      <SampleList />
+                    </div>
+                  </div>
+                </div>
+              ) : slug === "audio" ? (
+                <AudioShelf />
               ) : (
                 <FolderGrid items={BRAND_FOLDERS} />
               )}
