@@ -45,7 +45,7 @@ export function vCard(): string {
     `TEL;TYPE=CELL,VOICE:${CONTACT.phoneE164}`,
     ...CONTACT.emails.map((email, i) => `EMAIL;TYPE=INTERNET${i === 0 ? ",PREF" : ""}:${email}`),
     `URL:${CONTACT.instagramUrl}`,
-    "ADR;TYPE=WORK:;;;Lagos;;;Nigeria",
+    "ADR;TYPE=WORK:;;;Ibadan;;;Nigeria",
     "NOTE:@neutreing. One creative. Every discipline.",
     "END:VCARD",
   ];
