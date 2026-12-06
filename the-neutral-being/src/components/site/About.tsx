@@ -41,7 +41,7 @@ export function About() {
             </p>
             <p>
               Ten years of freelancing turned one editor into a full operation. Video, motion,
-              brand, web, automation and publishing, all from Lagos, for clients in the US, UK,
+              brand, web, automation and publishing, all from Ibadan, for clients in the US, UK,
               Canada, Australia and beyond.
             </p>
           </Reveal>
