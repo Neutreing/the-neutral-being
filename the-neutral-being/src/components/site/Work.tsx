@@ -10,7 +10,7 @@ import { SectionHeading } from "./SectionHeading";
 import { useVideoModal } from "./VideoModal";
 import { VideoThumb } from "./VideoThumb";
 
-function VideoTile({ video, featured }: { video: Video; featured?: boolean }) {
+export function VideoTile({ video, featured }: { video: Video; featured?: boolean }) {
   const open = useVideoModal();
   return (
     <article

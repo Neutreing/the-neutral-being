@@ -27,7 +27,7 @@ export function Nav() {
       )}
     >
       <nav className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-5 md:px-8">
-        <a href="#top" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
+        <a href="/" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
           <Monogram className="h-8 w-auto transition-transform duration-500 group-hover:rotate-[8deg]" />
           <span className="font-display text-sm font-extrabold tracking-[0.14em]">
             THE NEUTRAL BEING
@@ -49,7 +49,7 @@ export function Nav() {
 
         <div className="flex items-center gap-2">
           <Button asChild variant="hero" size="pill" className="hidden sm:inline-flex">
-            <a href="#contact">Start a Project</a>
+            <a href="/#contact">Start a Project</a>
           </Button>
           <button
             type="button"
@@ -84,7 +84,7 @@ export function Nav() {
             ))}
             <li className="pt-5">
               <Button asChild variant="hero" size="xl" className="w-full">
-                <a href="#contact" onClick={() => setOpen(false)}>
+                <a href="/#contact" onClick={() => setOpen(false)}>
                   Start a Project
                 </a>
               </Button>

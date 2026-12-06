@@ -28,14 +28,14 @@ export function Hero() {
               className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
               style={d(440)}
             >
-              Video first. Motion, brand, web, automation and publishing too. One studio in Ibadan
-              for clients worldwide.
+              Video, motion, brand, web, automation and publishing. One studio in Ibadan for clients
+              worldwide.
             </p>
             <div className="animate-fade-up mt-9 flex flex-col gap-3 sm:flex-row" style={d(560)}>
               <Button asChild variant="hero" size="xl">
-                <a href="#work">
+                <a href="#crafts">
                   <Play className="fill-current" />
-                  Watch the Work
+                  See the Work
                 </a>
               </Button>
               <Button asChild variant="heroOutline" size="xl">
@@ -52,7 +52,7 @@ export function Hero() {
             <Portrait className="relative rotate-[3deg] shadow-lift transition-transform duration-700 hover:rotate-0" />
             <div className="absolute -bottom-5 -left-4 rounded-2xl bg-primary text-primary-foreground px-4 py-3 shadow-lift sm:-left-8">
               <p className="font-display text-sm font-extrabold">Precious Oloye</p>
-              <p className="text-xs font-medium text-primary-foreground/80">Video editor, Ibadan</p>
+              <p className="text-xs font-medium text-primary-foreground/80">Creative, Ibadan</p>
             </div>
           </div>
         </div>

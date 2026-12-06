@@ -1,0 +1,205 @@
+import { ArrowDownRight, ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+  BRAND_FOLDERS,
+  CRAFTS,
+  MOTION_FOLDERS,
+  MOTION_VIDEO_IDS,
+  craftBySlug,
+  type CraftSlug,
+  type FolderItem,
+} from "@/content/crafts";
+import { CONTACT, VIDEOS } from "@/content/studio";
+import { cn } from "@/lib/utils";
+
+import { Footer } from "./Footer";
+import { Nav } from "./Nav";
+import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
+import { VideoModalProvider } from "./VideoModal";
+import { VideoTile } from "./Work";
+
+function FolderGrid({ items }: { items: FolderItem[] }) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((item, i) => (
+        <li key={item.title}>
+          <Reveal delay={(i % 4) * 70} className="h-full">
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full flex-col justify-between rounded-3xl border border-border bg-card p-6 shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-foreground/30 hover:shadow-lift"
+            >
+              <span className="eyebrow text-muted-foreground">{item.label}</span>
+              <span className="mt-10 flex items-end justify-between gap-3">
+                <span className="font-display text-2xl font-extrabold leading-tight">
+                  {item.title}
+                </span>
+                <ArrowUpRight className="size-5 shrink-0 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </a>
+          </Reveal>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function VideoGrid({ ids, exclude }: { ids?: string[]; exclude?: string[] }) {
+  const list = VIDEOS.filter((v) =>
+    ids ? ids.includes(v.id) : !(exclude ?? []).includes(v.id),
+  ).map((v) => ({ ...v, featured: false }));
+  return (
+    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {list.map((video, i) => (
+        <Reveal key={video.id} delay={(i % 3) * 80}>
+          <VideoTile video={video} />
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+export function CraftPage({ slug }: { slug: CraftSlug }) {
+  const craft = craftBySlug(slug);
+  const others = CRAFTS.filter((c) => c.page && c.slug !== slug);
+
+  return (
+    <VideoModalProvider>
+      <Nav />
+      <main>
+        <section className="theme-navy grain relative overflow-hidden">
+          <div className="bg-navy-glow pointer-events-none absolute inset-0" />
+          <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" />
+          <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-12 md:px-8 md:pb-24 md:pt-20">
+            <a
+              href="/#crafts"
+              className="eyebrow inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <ArrowLeft className="size-4" />
+              All crafts
+            </a>
+            <p className="eyebrow animate-fade-up mt-10 text-muted-foreground">
+              {craft.index} · {craft.name}
+            </p>
+            <h1 className="display-xl animate-fade-up mt-5 max-w-4xl text-balance">
+              {craft.headline}
+            </h1>
+            <p className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              {craft.intro}
+            </p>
+            <ul className="animate-fade-up mt-8 flex flex-wrap gap-2">
+              {craft.tools.map((tool) => (
+                <li
+                  key={tool}
+                  className="rounded-full border border-border px-3 py-1 text-xs font-semibold"
+                >
+                  {tool}
+                </li>
+              ))}
+            </ul>
+            <div className="animate-fade-up mt-9 flex flex-col gap-3 sm:flex-row">
+              <Button asChild variant="hero" size="xl">
+                <a href="#work">
+                  See the Work
+                  <ArrowDownRight />
+                </a>
+              </Button>
+              <Button asChild variant="heroOutline" size="xl">
+                <a href="/#contact">Start a Project</a>
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="bg-background py-24 md:py-32">
+          <div className="mx-auto max-w-7xl px-5 md:px-8">
+            <SectionHeading
+              index={craft.index}
+              eyebrow="Selected Work"
+              title={slug === "brand" ? "Marks and systems." : "Press play."}
+              intro={
+                slug === "brand"
+                  ? "Each card opens the project folder with the full files."
+                  : slug === "motion"
+                    ? "Motion pieces play here. The folders hold the rest of the archive."
+                    : "Commercial, sports, social and music. Click any piece to watch."
+              }
+            />
+            <div className="mt-12">
+              {slug === "video" ? (
+                <VideoGrid exclude={MOTION_VIDEO_IDS} />
+              ) : slug === "motion" ? (
+                <div className="space-y-14">
+                  <VideoGrid ids={MOTION_VIDEO_IDS} />
+                  <div>
+                    <p className="eyebrow mb-6 text-muted-foreground">More motion, by project</p>
+                    <FolderGrid items={MOTION_FOLDERS} />
+                  </div>
+                </div>
+              ) : (
+                <FolderGrid items={BRAND_FOLDERS} />
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className="theme-navy grain relative overflow-hidden py-20 md:py-28">
+          <div className="bg-navy-glow pointer-events-none absolute inset-0 opacity-70" />
+          <div className="relative mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-2">
+            <Reveal>
+              <p className="eyebrow text-muted-foreground">What you get</p>
+              <ul className="mt-6 space-y-4">
+                {craft.gets.map((line) => (
+                  <li key={line} className="flex items-start gap-3 text-lg">
+                    <Check className="mt-1 size-5 shrink-0" />
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+            <Reveal delay={120}>
+              <p className="eyebrow text-muted-foreground">Start here</p>
+              <h2 className="display-lg mt-5 text-balance">Send a brief.</h2>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
+                Every job starts with a written brief and a fixed quote.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button asChild variant="hero" size="xl">
+                  <a href="/#contact">Start a Project</a>
+                </Button>
+                <Button asChild variant="heroOutline" size="xl">
+                  <a href={`mailto:${CONTACT.primaryEmail}`}>Email directly</a>
+                </Button>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {others.length > 0 ? (
+          <section className="bg-background py-16 md:py-20">
+            <div className="mx-auto max-w-7xl px-5 md:px-8">
+              <p className="eyebrow text-muted-foreground">More crafts</p>
+              <ul className="mt-6 grid border-t border-border sm:grid-cols-2">
+                {others.map((c) => (
+                  <li key={c.slug} className={cn("border-b border-border")}>
+                    <a
+                      href={`/${c.slug}`}
+                      className="group flex items-center justify-between px-1 py-6 sm:px-4"
+                    >
+                      <span className="font-display text-2xl font-extrabold">{c.name}</span>
+                      <ArrowUpRight className="size-5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
+      </main>
+      <Footer />
+    </VideoModalProvider>
+  );
+}
