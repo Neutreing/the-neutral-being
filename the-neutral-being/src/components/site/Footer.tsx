@@ -35,7 +35,7 @@ export function Footer() {
             >
               {CONTACT.instagramHandle}
             </a>
-            , Lagos, Nigeria, Working worldwide
+            , Ibadan, Nigeria, Working worldwide
           </p>
         </div>
       </div>
