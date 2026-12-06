@@ -14,7 +14,7 @@ import { Work } from "@/components/site/Work";
 
 const TITLE = "The Neutral Being | Studio of Precious Oloye";
 const DESCRIPTION =
-  "One creative. Every discipline. Video editing, motion design, brand identity, web builds, AI automation, ghostwriting and audiobooks from Lagos for clients worldwide.";
+  "One creative. Every discipline. Video editing, motion design, brand identity, web builds, AI automation, ghostwriting and audiobooks from Ibadan, Nigeria for clients worldwide.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
