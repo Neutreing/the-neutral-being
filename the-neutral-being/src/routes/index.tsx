@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { About } from "@/components/site/About";
 import { Capabilities } from "@/components/site/Capabilities";
 import { Contact } from "@/components/site/Contact";
+import { CraftsGrid } from "@/components/site/CraftsGrid";
 import { Footer } from "@/components/site/Footer";
 import { Hero } from "@/components/site/Hero";
 import { Hire } from "@/components/site/Hire";
@@ -41,6 +42,7 @@ function Index() {
       <main>
         <Hero />
         <Marquee />
+        <CraftsGrid />
         <Work />
         <Capabilities />
         <Process />
