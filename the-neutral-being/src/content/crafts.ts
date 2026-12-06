@@ -83,13 +83,19 @@ export const CRAFTS: Craft[] = [
   {
     slug: "writing",
     index: "05",
-    name: "Ghostwriting",
-    short: "Outlines, manuscripts, editing and KDP formatting.",
+    name: "Books and Ghostwriting",
+    short: "Book covers, ghostwritten samples, outlines, editing and KDP formatting.",
     headline: "Words in your voice.",
-    intro: "Ghostwriting, structural outlines, manuscript editing and KDP formatting.",
-    tools: ["Ghostwriting", "KDP"],
-    gets: [],
-    page: false,
+    intro:
+      "Ghostwriting, structural outlines, manuscript editing, KDP formatting and the book covers to go with them.",
+    tools: ["Ghostwriting", "KDP", "Photoshop"],
+    gets: [
+      "A structural outline, quoted as its own fixed-price step",
+      "Chapters drafted from your notes and in your voice",
+      "Manuscript editing and KDP formatting",
+      "A book cover that matches the story",
+    ],
+    page: true,
   },
   {
     slug: "audio",
@@ -97,10 +103,15 @@ export const CRAFTS: Craft[] = [
     name: "Audiobooks",
     short: "AI-narrated audiobooks and voiceover, chapter by chapter.",
     headline: "Books you can hear.",
-    intro: "Audiobook production and voiceover with AI narration.",
+    intro: "Audiobook production and voiceover with AI narration, delivered chapter by chapter.",
     tools: ["ElevenLabs"],
-    gets: [],
-    page: false,
+    gets: [
+      "AI narration produced with ElevenLabs",
+      "Delivery as MP3, chapter by chapter",
+      "Voice tests before a full run, including multi-voice casts",
+      "Pronunciation guides for names and foreign words",
+    ],
+    page: true,
   },
 ];
 

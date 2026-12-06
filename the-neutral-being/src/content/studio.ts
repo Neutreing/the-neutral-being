@@ -229,9 +229,9 @@ export const BUDGET_OPTIONS = [
   "Not sure yet",
 ] as const;
 
-export type VideoFilter = "Commercial" | "Sports" | "Social" | "Motion" | "Music";
+export type VideoFilter = "Commercial" | "Sports" | "Social" | "Motion" | "Music" | "Gaming";
 
-export const VIDEO_FILTERS = ["All", "Commercial", "Sports", "Social", "Motion", "Music"] as const;
+export const VIDEO_FILTERS = ["All", "Commercial", "Sports", "Social", "Motion", "Music", "Gaming"] as const;
 
 export type Video = {
   id: string;
@@ -266,6 +266,7 @@ export const VIDEOS: Video[] = [
   { id: "1jgPMp_ULH_znIdmm0ZgEpUM_AodjA0yE", title: "All Thins", role: "Motion Designer", filter: "Motion", tags: ["Motion", "Graphics"], filesHref: F("1vHJadwelnRb4Hq0hiBVfZp3rCMlM3V-5") },
   { id: "1O-IVviroudhdXR5C0ZHJK6GEO04LWP1B", title: "Fear Visuals", role: "Video Editor and Motion Designer", filter: "Music", tags: ["Lyric Video", "Motion"], filesHref: F("1XSy0HYH94LYfb19XMgmracBfWW8O7T91") },
   { id: "1RYyj9R7qlOyF6FUS-djEEzKAcaC3SFkS", title: "Time Is Money", role: "Video Editor", filter: "Music", tags: ["Music Video"], filesHref: F("1c3uHsetOeVx508JpYR38xOJXxgYiwIM-") },
+  { id: "1utnSPJrIzdZlaxoZvyKcq4EWd8XLp7IT", title: "Video Game Edit", role: "Video Editor", filter: "Gaming", tags: ["Gaming", "Final Cut"], filesHref: F("1yqdlrghOTFFcXZmUCQZDZkDG3tGgj0g-") },
   { id: "1GxIsx6zceTONxWYNc5Vy0wwkkM5_PCal", title: "UGC Promo", role: "Video Editor", filter: "Social", tags: ["UGC", "Social"], filesHref: F("1S4VEzsHJwG7TLS5krlR45aaO4Pnnsx9g") },
 ];
 
