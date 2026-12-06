@@ -1,5 +1,6 @@
 import { ArrowUpRight, ChevronLeft, ChevronRight, Layers, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import {
   COVERS,
@@ -141,7 +142,7 @@ export function BookShelf() {
         Open the full covers folder
         <ArrowUpRight className="size-4" />
       </a>
-      {open ? <CoverLightbox cover={open} onClose={close} /> : null}
+      {open ? createPortal(<CoverLightbox cover={open} onClose={close} />, document.body) : null}
     </>
   );
 }
