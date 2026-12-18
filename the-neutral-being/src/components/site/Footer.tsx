@@ -25,7 +25,26 @@ export function Footer() {
           </ul>
         </div>
         <div className="mt-12 flex flex-col gap-2 text-sm text-muted-foreground md:flex-row md:justify-between">
-          <p>© {year} The Neutral Being. All rights reserved.</p>
+          <p>
+            © {year} The Neutral Being. All rights reserved. Also:{" "}
+            <a
+              href="https://theintercontinentalatelier.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground"
+            >
+              The Intercontinental Atelier
+            </a>
+            {" · "}
+            <a
+              href="https://theintercontinentalflow.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground"
+            >
+              The Intercontinental Flow
+            </a>
+          </p>
           <p>
             <a
               href={CONTACT.instagramUrl}
