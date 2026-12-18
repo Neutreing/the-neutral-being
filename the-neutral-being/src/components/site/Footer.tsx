@@ -35,6 +35,15 @@ export function Footer() {
             >
               {CONTACT.instagramHandle}
             </a>
+            {" · "}
+            <a
+              href={CONTACT.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground"
+            >
+              {CONTACT.youtubeLabel}
+            </a>
             , Ibadan, Nigeria, Working worldwide
           </p>
         </div>
