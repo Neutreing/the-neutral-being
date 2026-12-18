@@ -130,7 +130,7 @@ export const craftHead = (slug: CraftSlug) => {
       { property: "og:type", content: "website" },
       {
         property: "og:image",
-        content: "https://the-neutral-being.preciousoloye.workers.dev/portrait.jpg",
+        content: "https://theneutralbeing.com/portrait.jpg",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
