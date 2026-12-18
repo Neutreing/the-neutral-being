@@ -223,6 +223,16 @@ export function Contact() {
               <div className="mt-auto pt-10">
                 <p className="eyebrow text-muted-foreground">Elsewhere</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
+                  <li>
+                    <a
+                      href={CONTACT.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex rounded-full border border-border px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-primary hover:text-primary-foreground"
+                    >
+                      YouTube
+                    </a>
+                  </li>
                   {DESKS.map((desk) => (
                     <li key={desk.href}>
                       <a
