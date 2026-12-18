@@ -4,6 +4,7 @@ import { Wordmark } from "@/components/brand/Logos";
 import { Button } from "@/components/ui/button";
 import { STATS } from "@/content/studio";
 
+import { HeroVideo } from "./HeroVideo";
 import { Portrait } from "./Portrait";
 
 const d = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
@@ -11,6 +12,7 @@ const d = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
 export function Hero() {
   return (
     <section id="top" className="theme-navy grain relative overflow-hidden">
+      <HeroVideo />
       <div className="bg-navy-glow pointer-events-none absolute inset-0" />
       <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" />
 
