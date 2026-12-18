@@ -4,11 +4,22 @@ export const CONTACT = {
   phoneDisplay: "+234 814 226 7319",
   phoneE164: "+2348142267319",
   whatsappNumber: "2348142267319",
-  primaryEmail: "preciousoloye@gmail.com",
-  emails: ["preciousoloye@gmail.com", "neutreing@gmail.com", "johnpreciouspro@gmail.com"],
+  primaryEmail: "hello@theneutralbeing.com",
+  emails: ["hello@theneutralbeing.com", "preciousoloye@gmail.com", "neutreing@gmail.com", "johnpreciouspro@gmail.com"],
   instagramHandle: "@neutreing",
   instagramUrl: "https://www.instagram.com/johnn_is_a_videoeditor/",
+  youtubeUrl: "https://www.youtube.com/@theneutralbeingneutreingno8135",
+  youtubeLabel: "YouTube",
   archiveUrl: "https://drive.google.com/drive/folders/1V7UYSVoHJrygdEvzIdA_4QSb_ph2FJSG",
+} as const;
+
+// YouTube video used as the muted, looping background of the homepage hero.
+export const HERO_VIDEO_ID = "PvgmVWS5Cto";
+
+// Christmas mode: shows from the start date through the end date (visitor local time), then switches itself off.
+export const CHRISTMAS = {
+  start: { year: 2026, month: 12, day: 18 },
+  end: { year: 2026, month: 12, day: 28 },
 } as const;
 
 export const NAV_LINKS = [
