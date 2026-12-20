@@ -56,6 +56,15 @@ export function Footer() {
             </a>
             {" · "}
             <a
+              href={CONTACT.studioInstagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground"
+            >
+              {CONTACT.studioInstagramHandle}
+            </a>
+            {" · "}
+            <a
               href={CONTACT.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
