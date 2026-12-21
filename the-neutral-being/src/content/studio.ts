@@ -173,7 +173,7 @@ export const DESKS: Desk[] = [
   {
     platform: "Upwork",
     title: "Full studio desk",
-    blurb: "Every service. Hourly or fixed price.",
+    blurb: "Every service. Fixed price per project.",
     href: "https://www.upwork.com/freelancers/~01d47a2e6cc02017c5?mp_source=share",
     short: "Up",
   },
