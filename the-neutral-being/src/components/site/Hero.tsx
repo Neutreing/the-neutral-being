@@ -18,7 +18,7 @@ export function Hero() {
         <div className="grid items-center gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <div>
             <p className="eyebrow animate-fade-up text-muted-foreground" style={d(100)}>
-              Studio of Precious Oloye · Ibadan to worldwide
+              Studio of Precious John Oloye · Ibadan to worldwide
             </p>
             <Wordmark className="animate-fade-up mt-4 h-auto sm:mt-6 w-full max-w-xl" style={d(200)} />
             <h1 className="display-xl animate-fade-up mt-6 text-balance sm:mt-8" style={d(320)}>
@@ -51,7 +51,7 @@ export function Hero() {
             <div className="absolute -inset-10 rounded-full bg-primary/15 blur-3xl" aria-hidden />
             <Portrait className="relative rotate-[3deg] shadow-lift transition-transform duration-700 hover:rotate-0" />
             <div className="absolute -bottom-5 -left-4 rounded-2xl bg-primary text-primary-foreground px-4 py-3 shadow-lift sm:-left-8">
-              <p className="font-display text-sm font-extrabold">Precious Oloye</p>
+              <p className="font-display text-sm font-extrabold">Precious John Oloye</p>
               <p className="text-xs font-medium text-primary-foreground/80">Creative, Ibadan</p>
             </div>
           </div>
