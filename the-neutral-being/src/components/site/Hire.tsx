@@ -10,7 +10,7 @@ export function Hire() {
     <section id="hire" className="bg-background py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
-          index="04"
+          index="05"
           eyebrow="Hire Through a Desk"
           title="Pick the desk you trust."
           intro="Prefer a marketplace? Every desk below leads to the same studio."

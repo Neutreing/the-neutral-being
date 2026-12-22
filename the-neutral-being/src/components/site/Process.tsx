@@ -7,7 +7,7 @@ export function Process() {
   return (
     <section id="process" className="theme-white py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionHeading index="03" eyebrow="Process" title="Four steps. No surprises." />
+        <SectionHeading index="04" eyebrow="Process" title="Four steps. No surprises." />
         <ol className="relative mt-14 grid gap-10 md:mt-20 md:grid-cols-4 md:gap-6">
           <span
             aria-hidden

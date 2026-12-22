@@ -15,8 +15,21 @@ export const CONTACT = {
   archiveUrl: "https://drive.google.com/drive/folders/1V7UYSVoHJrygdEvzIdA_4QSb_ph2FJSG",
 } as const;
 
-// YouTube video used as the muted, looping background of the homepage hero.
-export const HERO_VIDEO_ID = "PvgmVWS5Cto";
+// Showreel under the homepage hero. Files live in public/media; /watch/ streams them so they play
+// on iPhones too (see src/lib/media.ts). To swap the reel, replace the files and keep the names.
+export const REEL = {
+  title: "The Neutral Being studio showreel",
+  intro: "One minute of video, motion, brand, web and books.",
+  src: "/watch/studio-reel.mp4",
+  preview: "/watch/reel-preview.mp4",
+  poster: "/media/reel-cover.jpg",
+} as const;
+
+// Animation section on the homepage. The cover image links to this YouTube video.
+export const ANIMATION = {
+  youtubeId: "PvgmVWS5Cto",
+  intro: "2D cartoon work, alongside the motion design. Click to watch this one on YouTube.",
+} as const;
 
 // Christmas mode: shows from the start date through the end date (visitor local time), then switches itself off.
 export const CHRISTMAS = {

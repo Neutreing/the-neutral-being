@@ -7,9 +7,20 @@
 // the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { readdirSync, statSync } from "node:fs";
+
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Sizes of the videos in public/media, used by src/lib/media.ts to stream them.
+const mediaDir = new URL("./public/media/", import.meta.url);
+const mediaSizes = Object.fromEntries(
+  readdirSync(mediaDir)
+    .filter((name) => name.endsWith(".mp4"))
+    .map((name) => [name, statSync(new URL(name, mediaDir)).size]),
+);
+
 export default defineConfig({
+  vite: { define: { __MEDIA_SIZES__: JSON.stringify(mediaSizes) } },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

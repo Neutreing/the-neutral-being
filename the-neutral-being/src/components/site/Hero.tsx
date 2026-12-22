@@ -4,7 +4,6 @@ import { Wordmark } from "@/components/brand/Logos";
 import { Button } from "@/components/ui/button";
 import { STATS } from "@/content/studio";
 
-import { HeroVideo } from "./HeroVideo";
 import { Portrait } from "./Portrait";
 
 const d = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
@@ -12,7 +11,6 @@ const d = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
 export function Hero() {
   return (
     <section id="top" className="theme-navy grain relative overflow-hidden">
-      <HeroVideo />
       <div className="bg-navy-glow pointer-events-none absolute inset-0" />
       <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" />
 
@@ -35,9 +33,9 @@ export function Hero() {
             </p>
             <div className="animate-fade-up mt-9 flex flex-col gap-3 sm:flex-row" style={d(560)}>
               <Button asChild variant="hero" size="xl">
-                <a href="#crafts">
+                <a href="#reel">
                   <Play className="fill-current" />
-                  See the Work
+                  Watch the Reel
                 </a>
               </Button>
               <Button asChild variant="heroOutline" size="xl">

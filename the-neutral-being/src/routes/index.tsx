@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { Animation } from "@/components/site/Animation";
 import { About } from "@/components/site/About";
 import { Brands } from "@/components/site/Brands";
 import { Capabilities } from "@/components/site/Capabilities";
@@ -11,6 +12,7 @@ import { Hire } from "@/components/site/Hire";
 import { Marquee } from "@/components/site/Marquee";
 import { Nav } from "@/components/site/Nav";
 import { Process } from "@/components/site/Process";
+import { Reel } from "@/components/site/Reel";
 import { VideoModalProvider } from "@/components/site/VideoModal";
 import { Work } from "@/components/site/Work";
 
@@ -42,9 +44,11 @@ function Index() {
       <Nav />
       <main>
         <Hero />
+        <Reel />
         <Marquee />
         <CraftsGrid />
         <Work />
+        <Animation />
         <Capabilities />
         <Process />
         <Hire />

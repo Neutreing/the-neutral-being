@@ -29,7 +29,7 @@ export function Brands() {
     <section id="brands" className="bg-secondary py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
-          index="05"
+          index="06"
           eyebrow="Agencies"
           title="Two agencies I am part of."
           intro="Bigger book projects and business web systems run through these two. Same operator, different front door."

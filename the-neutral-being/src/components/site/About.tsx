@@ -22,7 +22,7 @@ export function About() {
         <div>
           <Reveal>
             <p className="eyebrow flex items-center gap-3 text-muted-foreground">
-              <span className="text-foreground">05</span>
+              <span className="text-foreground">07</span>
               <span className="h-px w-10 bg-foreground/30" />
               About
             </p>

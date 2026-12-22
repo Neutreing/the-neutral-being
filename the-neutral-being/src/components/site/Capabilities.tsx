@@ -14,7 +14,7 @@ export function Capabilities() {
       <div className="bg-navy-glow pointer-events-none absolute inset-0 opacity-70" />
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
-          index="02"
+          index="03"
           eyebrow="Capabilities"
           title="Five disciplines. One operator."
           intro="No hand-offs between agencies. The same person cuts the video, builds the site and writes the book."
