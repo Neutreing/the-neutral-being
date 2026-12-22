@@ -5,7 +5,7 @@ export const CONTACT = {
   phoneE164: "+2348142267319",
   whatsappNumber: "2348142267319",
   primaryEmail: "hello@theneutralbeing.com",
-  emails: ["hello@theneutralbeing.com", "preciousoloye@gmail.com", "neutreing@gmail.com", "johnpreciouspro@gmail.com"],
+  emails: ["hello@theneutralbeing.com"],
   instagramHandle: "@johnn_is_a_videoeditor",
   instagramUrl: "https://www.instagram.com/johnn_is_a_videoeditor/",
   studioInstagramHandle: "@neutreing",
