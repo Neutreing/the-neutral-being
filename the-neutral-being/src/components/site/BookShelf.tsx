@@ -137,7 +137,7 @@ export function BookShelf() {
         href={COVERS_FOLDER}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-10 inline-flex items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline"
+        className="mt-10 inline-flex items-center gap-1 py-2.5 text-sm font-semibold underline-offset-4 hover:underline"
       >
         Open the full covers folder
         <ArrowUpRight className="size-4" />
@@ -182,7 +182,7 @@ export function SampleList() {
         href={WRITING_FOLDER}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline"
+        className="inline-flex items-center gap-1 py-2.5 text-sm font-semibold underline-offset-4 hover:underline"
       >
         Open the writing samples folder
         <ArrowUpRight className="size-4" />

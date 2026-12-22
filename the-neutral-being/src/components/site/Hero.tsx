@@ -14,24 +14,24 @@ export function Hero() {
       <div className="bg-navy-glow pointer-events-none absolute inset-0" />
       <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" />
 
-      <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-12 md:px-8 md:pb-24 md:pt-20">
+      <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-10 md:px-8 md:pb-24 md:pt-20">
         <div className="grid items-center gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <div>
             <p className="eyebrow animate-fade-up text-muted-foreground" style={d(100)}>
               Studio of Precious Oloye · Ibadan to worldwide
             </p>
-            <Wordmark className="animate-fade-up mt-6 h-auto w-full max-w-xl" style={d(200)} />
-            <h1 className="display-xl animate-fade-up mt-8 text-balance" style={d(320)}>
+            <Wordmark className="animate-fade-up mt-4 h-auto sm:mt-6 w-full max-w-xl" style={d(200)} />
+            <h1 className="display-xl animate-fade-up mt-6 text-balance sm:mt-8" style={d(320)}>
               One creative. Every discipline.
             </h1>
             <p
-              className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
+              className="animate-fade-up mt-4 max-w-xl sm:mt-6 text-lg leading-relaxed text-muted-foreground"
               style={d(440)}
             >
               Video, motion, brand, web, automation and publishing. One studio in Ibadan for clients
               worldwide.
             </p>
-            <div className="animate-fade-up mt-9 flex flex-col gap-3 sm:flex-row" style={d(560)}>
+            <div className="animate-fade-up mt-7 flex sm:mt-9 flex-col gap-3 sm:flex-row" style={d(560)}>
               <Button asChild variant="hero" size="xl">
                 <a href="#reel">
                   <Play className="fill-current" />

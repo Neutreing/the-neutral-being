@@ -196,7 +196,7 @@ function Mistletoe() {
       className="xm-sway pointer-events-none fixed z-[63] left-[58%]"
       style={{ top: NAV_HEIGHT + 4 }}
     >
-      <svg width="64" height="86" viewBox="0 0 64 86">
+      <svg width="64" height="86" viewBox="0 0 64 86" className="h-10 w-auto sm:h-[86px]">
         <line x1="32" y1="0" x2="32" y2="20" stroke="#c8c8c8" strokeWidth="1.5" />
         <g fill="#2f8f4e">
           <ellipse cx="20" cy="32" rx="14" ry="6" transform="rotate(-35 20 32)" />
@@ -289,15 +289,15 @@ function Scene() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-x-0 bottom-0 z-[40] h-40">
       {/* Trees and snowmen, behind the drifts. Kept to the screen edges so they stay off the content. */}
-      <Tree className="absolute bottom-6 left-[2%] sm:hidden" scale={0.8} />
+      <Tree className="absolute bottom-3 left-[2%] h-14 w-auto sm:hidden" scale={0.8} />
       <Snowman className="absolute bottom-5 left-[0.5%] hidden sm:block" />
       <Tree className="absolute bottom-6 right-[16%] hidden md:block" scale={0.65} />
-      <Snowman className="absolute bottom-5 right-[7%]" scarf="#2f8f4e" />
-      <Tree className="absolute bottom-6 right-[1%] md:right-[2%]" scale={0.8} />
+      <Snowman className="absolute bottom-3 right-[13%] h-14 w-auto sm:bottom-5 sm:right-[7%] sm:h-32" scarf="#2f8f4e" />
+      <Tree className="absolute bottom-3 right-[1%] h-14 w-auto sm:bottom-6 sm:h-24 md:right-[2%]" scale={0.8} />
 
       {/* Snow piles */}
       <svg
-        className="absolute inset-x-0 bottom-0 h-14 w-full"
+        className="absolute inset-x-0 bottom-0 h-7 w-full sm:h-14"
         viewBox="0 0 1200 64"
         preserveAspectRatio="none"
       >
@@ -328,11 +328,11 @@ export function ChristmasMode() {
       <Lights />
       <Mistletoe />
       {!dismissed && (
-        <div className="theme-navy pointer-events-auto fixed bottom-12 left-1/2 z-[70] flex max-w-[92vw] -translate-x-1/2 items-center gap-3 rounded-full border border-border bg-background py-2 pl-4 pr-2 text-xs font-semibold text-foreground shadow-lift md:text-sm">
+        <div className="theme-navy pointer-events-auto fixed bottom-2 left-1/2 z-[70] flex max-w-[92vw] -translate-x-1/2 items-center gap-2 whitespace-nowrap sm:bottom-12 sm:gap-3 rounded-full border border-border bg-background py-0.5 pl-3 pr-0.5 text-xs sm:py-2 sm:pl-4 sm:pr-2 font-semibold text-foreground shadow-lift md:text-sm">
           <span aria-hidden>🎄</span>
           <p>
-            Merry Christmas from The Neutral Being.{" "}
-            <a href="/#contact" className="underline underline-offset-4 hover:no-underline">
+            Merry Christmas<span className="hidden sm:inline"> from The Neutral Being</span>.{" "}
+            <a href="/#contact" className="inline-block py-2 underline underline-offset-4 hover:no-underline sm:py-0">
               Start a project
             </a>
           </p>
@@ -340,7 +340,7 @@ export function ChristmasMode() {
             type="button"
             onClick={() => setDismissed(true)}
             aria-label="Dismiss greeting"
-            className="rounded-full p-1.5 text-muted-foreground hover:text-foreground"
+            className="rounded-full p-2.5 sm:p-1.5 text-muted-foreground hover:text-foreground"
           >
             <X className="size-4" />
           </button>

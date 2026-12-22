@@ -17,7 +17,7 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="transition-colors hover:text-foreground">
+                <a href={link.href} className="inline-block py-2 transition-colors hover:text-foreground md:py-0">
                   {link.label}
                 </a>
               </li>
@@ -31,7 +31,7 @@ export function Footer() {
               href="https://theintercontinentalatelier.org/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground"
+              className="inline-block py-1.5 hover:text-foreground md:py-0"
             >
               The Intercontinental Atelier
             </a>
@@ -40,7 +40,7 @@ export function Footer() {
               href="https://theintercontinentalflow.org/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground"
+              className="inline-block py-1.5 hover:text-foreground md:py-0"
             >
               The Intercontinental Flow
             </a>
@@ -50,7 +50,7 @@ export function Footer() {
               href={CONTACT.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground"
+              className="inline-block py-1.5 hover:text-foreground md:py-0"
             >
               {CONTACT.instagramHandle}
             </a>
@@ -59,7 +59,7 @@ export function Footer() {
               href={CONTACT.studioInstagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground"
+              className="inline-block py-1.5 hover:text-foreground md:py-0"
             >
               {CONTACT.studioInstagramHandle}
             </a>
@@ -68,7 +68,7 @@ export function Footer() {
               href={CONTACT.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground"
+              className="inline-block py-1.5 hover:text-foreground md:py-0"
             >
               {CONTACT.youtubeLabel}
             </a>

@@ -153,7 +153,7 @@ export function Contact() {
                 </label>
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button type="submit" variant="hero" size="xl" className="flex-1">
+                <Button type="submit" variant="hero" size="xl" className="w-full sm:w-auto sm:flex-1">
                   <MessageCircle />
                   Send via WhatsApp
                 </Button>
@@ -161,7 +161,7 @@ export function Contact() {
                   type="button"
                   variant="heroOutline"
                   size="xl"
-                  className="flex-1"
+                  className="w-full sm:w-auto sm:flex-1"
                   onClick={send("email")}
                 >
                   <Mail />
@@ -195,14 +195,17 @@ export function Contact() {
                 </li>
                 {CONTACT.emails.map((email, i) => (
                   <li key={email} className="flex items-center gap-4 py-5">
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border">
+                    <span className="hidden size-10 shrink-0 items-center justify-center rounded-full border border-border min-[360px]:inline-flex">
                       <Mail className="size-4" />
                     </span>
                     <a href={`mailto:${email}`} className="min-w-0 flex-1">
                       <span className="block text-xs text-muted-foreground">
                         {i === 0 ? "Primary email" : "Email"}
                       </span>
-                      <span className="block truncate font-semibold hover:underline">{email}</span>
+                      <span className="block text-sm font-semibold [overflow-wrap:anywhere] sm:text-base hover:underline">
+                        {email.split("@")[0]}
+                        <wbr />@{email.split("@")[1]}
+                      </span>
                     </a>
                     <CopyButton value={email} />
                   </li>
@@ -228,7 +231,7 @@ export function Contact() {
                       href={CONTACT.youtubeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex rounded-full border border-border px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-primary hover:text-primary-foreground"
+                      className="inline-flex rounded-full border border-border px-4 py-2.5 text-xs sm:px-3 sm:py-1.5 font-semibold transition-colors hover:bg-primary hover:text-primary-foreground"
                     >
                       YouTube
                     </a>
@@ -239,7 +242,7 @@ export function Contact() {
                         href={desk.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex rounded-full border border-border px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-primary hover:text-primary-foreground"
+                        className="inline-flex rounded-full border border-border px-4 py-2.5 text-xs sm:px-3 sm:py-1.5 font-semibold transition-colors hover:bg-primary hover:text-primary-foreground"
                       >
                         {desk.platform === "Fiverr" ? `Fiverr: ${desk.title}` : desk.platform}
                       </a>

@@ -51,7 +51,7 @@ export function VideoTile({ video, featured }: { video: Video; featured?: boolea
             href={video.filesHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            className="inline-flex items-center gap-1 py-2.5 text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             View all files
             <ArrowUpRight className="size-4" />

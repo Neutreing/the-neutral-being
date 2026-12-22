@@ -1,4 +1,5 @@
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Fragment } from "react";
 
 import { DESKS } from "@/content/studio";
 
@@ -31,7 +32,16 @@ export function Hire() {
                 <span className="min-w-0 flex-1">
                   <span className="eyebrow block opacity-60">{desk.platform}</span>
                   <span className="font-display mt-2 block text-xl [overflow-wrap:anywhere] font-extrabold">
-                    {desk.title}
+                    {desk.title.split("_").map((part, n) => (
+                      <Fragment key={n}>
+                        {n > 0 ? (
+                          <>
+                            _<wbr />
+                          </>
+                        ) : null}
+                        {part}
+                      </Fragment>
+                    ))}
                   </span>
                   <span className="mt-2 block text-sm opacity-70">{desk.blurb}</span>
                 </span>

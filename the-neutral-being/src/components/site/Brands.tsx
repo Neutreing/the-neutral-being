@@ -42,7 +42,7 @@ export function Brands() {
                 href={brand.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full items-start gap-5 rounded-3xl border border-border bg-card p-6 shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-foreground hover:bg-primary hover:text-primary-foreground md:p-8"
+                className="group relative flex h-full flex-col items-start gap-5 sm:flex-row rounded-3xl border border-border bg-card p-6 shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-foreground hover:bg-primary hover:text-primary-foreground md:p-8"
               >
                 <span className="font-display inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-lg font-extrabold text-primary-foreground transition-colors group-hover:bg-primary-foreground group-hover:text-primary">
                   {brand.short}
@@ -59,7 +59,7 @@ export function Brands() {
                     {brand.host}
                   </span>
                 </span>
-                <ArrowUpRight className="size-5 shrink-0 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
+                <ArrowUpRight className="absolute right-6 top-6 size-5 shrink-0 sm:static transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
               </a>
             </Reveal>
           ))}

@@ -81,7 +81,7 @@ function BookCard({ book }: { book: Audiobook }) {
           }
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          className="inline-flex items-center gap-1 py-2.5 text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
         >
           {book.folder ? "View all files" : "Open in Drive"}
           <ArrowUpRight className="size-4" />
@@ -105,7 +105,7 @@ export function AudioShelf() {
         href={AUDIO_FOLDER}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-10 inline-flex items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline"
+        className="mt-10 inline-flex items-center gap-1 py-2.5 text-sm font-semibold underline-offset-4 hover:underline"
       >
         Open the audiobooks folder
         <ArrowUpRight className="size-4" />
