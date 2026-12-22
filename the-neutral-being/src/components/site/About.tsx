@@ -36,7 +36,7 @@ export function About() {
             className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground"
           >
             <p>
-              <strong className="text-foreground">Precious Oloye</strong> trained in Urban and
+              <strong className="text-foreground">Precious John Oloye</strong> trained in Urban and
               Regional Planning at the University of Lagos. That discipline still runs the studio:
               scope it, map it, then build it right the first time.
             </p>
