@@ -38,8 +38,8 @@ export function vCard(): string {
   const lines = [
     "BEGIN:VCARD",
     "VERSION:3.0",
-    "N:Oloye;Precious;;;",
-    "FN:Precious Oloye",
+    "N:Oloye;Precious;John;;",
+    "FN:Precious John Oloye",
     "ORG:The Neutral Being",
     "TITLE:Video Editor / Graphics Designer",
     `TEL;TYPE=CELL,VOICE:${CONTACT.phoneE164}`,
