@@ -16,7 +16,7 @@ import { Reel } from "@/components/site/Reel";
 import { VideoModalProvider } from "@/components/site/VideoModal";
 import { Work } from "@/components/site/Work";
 
-const TITLE = "The Neutral Being | Studio of Precious Oloye";
+const TITLE = "The Neutral Being | Studio of Precious John Oloye";
 const DESCRIPTION =
   "One creative. Every discipline. Video editing, motion design, brand identity, web builds, AI automation, ghostwriting and audiobooks from Ibadan, Nigeria for clients worldwide.";
 
