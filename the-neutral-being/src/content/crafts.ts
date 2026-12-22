@@ -120,7 +120,7 @@ export const craftBySlug = (slug: CraftSlug) => CRAFTS.find((c) => c.slug === sl
 export const craftHead = (slug: CraftSlug) => {
   const c = craftBySlug(slug);
   const title = `${c.name} | The Neutral Being`;
-  const description = `${c.intro} By Precious Oloye, The Neutral Being, Ibadan, Nigeria. Clients worldwide.`;
+  const description = `${c.intro} By Precious John Oloye, The Neutral Being, Ibadan, Nigeria. Clients worldwide.`;
   return {
     meta: [
       { title },
