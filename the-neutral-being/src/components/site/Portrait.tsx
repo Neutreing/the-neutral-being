@@ -21,7 +21,7 @@ export function Portrait({ className }: { className?: string }) {
         <img
           ref={imgRef}
           src="/portrait.jpg"
-          alt="Precious Oloye in a light blue Nigerian outfit and tan cap, standing in front of a grey car"
+          alt="Precious John Oloye in a light blue Nigerian outfit and tan cap, standing in front of a grey car"
           onError={() => setFailed(true)}
           className="size-full object-cover"
         />
