@@ -1,11 +1,91 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, AudioLines, Globe } from "lucide-react";
 
-import { CRAFTS } from "@/content/crafts";
+import { COVERS, driveThumb } from "@/content/books";
+import { CRAFTS, MOTION_VIDEO_IDS, type Craft } from "@/content/crafts";
+import { VIDEOS, driveThumbUrl } from "@/content/studio";
 import { cn } from "@/lib/utils";
 
-import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
+const BRAND_PREVIEW = "1BoFeQQVchBeyEGiwZwJspvk-bHUtGlK-";
+const COVER_PICKS = ["Synthetic Heart", "Blood Oath", "Stories of Lost Souls"];
+
+function Photo({ src }: { src: string }) {
+  return (
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+    />
+  );
+}
+
+/** The picture on the right-hand side of each card. */
+function Preview({ craft }: { craft: Craft }) {
+  const frame =
+    "relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-muted md:aspect-auto md:h-full md:min-h-[16rem]";
+
+  if (craft.slug === "video") {
+    const first = VIDEOS[0];
+    return <div className={frame}>{first ? <Photo src={driveThumbUrl(first.id)} /> : null}</div>;
+  }
+  if (craft.slug === "motion") {
+    const first = MOTION_VIDEO_IDS[0];
+    return <div className={frame}>{first ? <Photo src={driveThumbUrl(first)} /> : null}</div>;
+  }
+  if (craft.slug === "brand") {
+    return (
+      <div className={frame}>
+        <Photo src={driveThumbUrl(BRAND_PREVIEW)} />
+      </div>
+    );
+  }
+  if (craft.slug === "writing") {
+    const covers = COVER_PICKS.map((t) => COVERS.find((c) => c.title === t)).filter(
+      (c): c is (typeof COVERS)[number] => Boolean(c),
+    );
+    return (
+      <div className={cn(frame, "flex items-center justify-center gap-3 p-5 md:gap-4 md:p-6")}>
+        {covers.map((c, i) => (
+          <img
+            key={c.title}
+            src={driveThumb(c.ids[0] ?? "", 400)}
+            alt=""
+            loading="lazy"
+            className={cn(
+              "h-full max-h-60 w-auto rounded-lg border border-border object-cover shadow-lift transition-transform duration-500 group-hover:-translate-y-1",
+              i === 0 && "-rotate-3",
+              i === 2 && "rotate-3",
+            )}
+          />
+        ))}
+      </div>
+    );
+  }
+  // Audiobooks and Web Builds have no single picture, so they get a tool panel.
+  const Icon = craft.slug === "audio" ? AudioLines : Globe;
+  return (
+    <div className={cn(frame, "flex flex-col items-start justify-between p-6 md:p-8")}>
+      <Icon className="size-14 opacity-90 md:size-20" strokeWidth={1.25} />
+      <ul className="flex flex-wrap gap-2">
+        {craft.tools.map((t) => (
+          <li
+            key={t}
+            className="rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold"
+          >
+            {t}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * Stacked deck: each craft is one big card. Cards pin under the nav and the next one
+ * slides over the last as you scroll. Every card opens its craft page.
+ */
 export function CraftsGrid() {
   return (
     <section id="crafts" className="bg-background py-24 md:py-36">
@@ -14,38 +94,52 @@ export function CraftsGrid() {
           index="00"
           eyebrow="The Crafts"
           title="One studio. Every craft."
-          intro="Pick a craft to see the work behind it."
+          intro="Pick a card to see the work behind it."
         />
-        <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-14 md:mt-20">
           {CRAFTS.map((craft, i) => {
             const href = craft.page ? `/${craft.slug}` : "#contact";
+            const dark = i % 2 === 0;
             return (
-              <li key={craft.slug}>
-                <Reveal delay={(i % 3) * 80} className="h-full">
-                  <a
-                    href={href}
-                    className={cn(
-                      "group flex h-full min-h-[15rem] flex-col rounded-3xl border border-border bg-card p-7 shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-foreground/30 hover:shadow-lift md:p-8",
-                    )}
-                  >
+              <li
+                key={craft.slug}
+                className="sticky mb-6 md:mb-10"
+                style={{ top: `calc(5.5rem + ${i} * 0.9rem)` }}
+              >
+                <a
+                  href={href}
+                  className={cn(
+                    "group grid gap-6 rounded-[2rem] border border-border p-5 shadow-lift transition-colors md:min-h-[24rem] md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:p-9",
+                    dark
+                      ? "theme-navy"
+                      : "bg-card text-card-foreground hover:border-foreground/30",
+                  )}
+                >
+                  <div className="flex flex-col">
                     <div className="flex items-center justify-between">
                       <span className="font-display text-sm font-bold text-muted-foreground">
-                        {craft.index}
+                        {craft.index} / {String(CRAFTS.length).padStart(2, "0")}
                       </span>
-                      <ArrowUpRight className="size-5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <span className="inline-flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <ArrowUpRight className="size-5" />
+                      </span>
                     </div>
-                    <h3 className="font-display mt-10 text-3xl font-extrabold leading-tight">
+                    <h3 className="font-display mt-8 text-4xl font-extrabold leading-[1.02] md:mt-10 md:text-5xl">
                       {craft.name}
                     </h3>
-                    <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">
+                    <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">
                       {craft.short}
                     </p>
-                  </a>
-                </Reveal>
+                    <p className="mt-auto pt-8 text-sm font-semibold underline-offset-4 group-hover:underline">
+                      {craft.page ? "See the work" : "Start a web project"}
+                    </p>
+                  </div>
+                  <Preview craft={craft} />
+                </a>
               </li>
             );
           })}
-        </ul>
+        </ol>
       </div>
     </section>
   );
