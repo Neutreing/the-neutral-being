@@ -143,6 +143,8 @@ export type FolderItem = {
   title: string;
   label: string;
   href: string;
+  /** Optional Drive image id shown as a preview on the card */
+  thumb?: string;
 };
 
 const F = (id: string) => `https://drive.google.com/drive/folders/${id}`;
@@ -159,22 +161,22 @@ export const MOTION_FOLDERS: FolderItem[] = [
 ];
 
 export const BRAND_FOLDERS: FolderItem[] = [
-  { title: "Anantha", label: "Brand identity", href: F("1ZHJYJy73StRgspL5XXY_gPNUVeEKydVZ") },
-  { title: "Amini", label: "Brand identity", href: F("1Zq3Ez2efXKZYnfdKB6cX3AhC6vBddQyK") },
-  { title: "Zentribe", label: "Brand identity", href: F("1wDQyO71UrYo_HBXA9bgCZnKRQCYbKtUA") },
-  { title: "Soff", label: "Brand identity", href: F("1vQJ_jiIsDbUnA49rFHvsFyT5ZqBciATF") },
-  { title: "Chrisdan", label: "Brand identity", href: F("118Nabr51sqWcbQEQj0uEgRsrU2CVtn2W") },
-  { title: "LPM Autos", label: "Brand identity", href: F("1vsY1dsIx8X7JM9kQjWtKii9bwLcdQcQQ") },
-  { title: "Team Vanguard", label: "Logo design", href: F("1kz2hqAHGXvVwhvAfD4Od5iLRL0LhVscL") },
-  { title: "Raining Roses", label: "Logo design", href: F("17WXSja-0zXdG3FUeGNGgKMV7yCcIDCMF") },
-  { title: "Arena Scents", label: "Logo design", href: F("16sLYpMozk6pwSYLhsYpaSTAohuJy3xlX") },
-  { title: "Arise", label: "Logo design", href: F("1twG4OZ2nMcGsDbpW1oA5kbt2KrGqoDfr") },
+  { title: "Anantha", label: "Brand identity", href: F("1ZHJYJy73StRgspL5XXY_gPNUVeEKydVZ"), thumb: "1BoFeQQVchBeyEGiwZwJspvk-bHUtGlK-" },
+  { title: "Amini", label: "Brand identity", href: F("1Zq3Ez2efXKZYnfdKB6cX3AhC6vBddQyK"), thumb: "1oJ2_i5FOGeNBi6r-MBjB6lyC9-oT1wps" },
+  { title: "Zentribe", label: "Brand identity", href: F("1wDQyO71UrYo_HBXA9bgCZnKRQCYbKtUA"), thumb: "1d9xt_ByQQrxKpFUazFyquu1lmhdKnw4M" },
+  { title: "Soff", label: "Brand identity", href: F("1vQJ_jiIsDbUnA49rFHvsFyT5ZqBciATF"), thumb: "1E-X677Rmi-E9pyex2EG7x-LXy1HZATH-" },
+  { title: "Chrisdan", label: "Brand identity", href: F("118Nabr51sqWcbQEQj0uEgRsrU2CVtn2W"), thumb: "1x_8w-6-MoLLhWR7EhCMnMIOeI_z5IWTE" },
+  { title: "LPM Autos", label: "Brand identity", href: F("1vsY1dsIx8X7JM9kQjWtKii9bwLcdQcQQ"), thumb: "1JQK_DdOdD8HgmzXu2w81tLDom8v73azC" },
+  { title: "Team Vanguard", label: "Logo design", href: F("1kz2hqAHGXvVwhvAfD4Od5iLRL0LhVscL"), thumb: "1Xqb-C9E_9qbP0-OZdRmyhwOIH9ZXhv2-" },
+  { title: "Raining Roses", label: "Logo design", href: F("17WXSja-0zXdG3FUeGNGgKMV7yCcIDCMF"), thumb: "19wYy0P4PcBv9nuS6EfYaVje6TSrA-4sl" },
+  { title: "Arena Scents", label: "Logo design", href: F("16sLYpMozk6pwSYLhsYpaSTAohuJy3xlX"), thumb: "1oGH2CGqa2uYSl8s6MqEG_tt4_dgkcB93" },
+  { title: "Arise", label: "Logo design", href: F("1twG4OZ2nMcGsDbpW1oA5kbt2KrGqoDfr"), thumb: "1zMgGszFUVfTBjsPojlGCpOCMuYSBoztH" },
   { title: "Album Art", label: "Cover design", href: F("1i-rwP2SOH1emXfav649N5Lmar4ZgtO_e") },
-  { title: "Book Covers and Print", label: "Covers and printables", href: F("1e5ZIOdqNLkyZvoUx7xHBsUQwb7PnFtVB") },
-  { title: "Business Cards", label: "Print", href: F("13F8bTcMQ0dTnxtYLjBN4mRluOPIWcRo1") },
-  { title: "Fliers", label: "Print", href: F("1LmK2qJBVitd4sRkGgTsEH_0s9vRalqTX") },
-  { title: "Stickers", label: "Illustration", href: F("1vjp05zgOmYCtl7S6s0O72Amnev0X0Ae3") },
-  { title: "Mockups", label: "Presentation", href: F("1EtQcDCibugVHxb8Mrqd3QNSQA-8RfL0U") },
+  { title: "Book Covers and Print", label: "Covers and printables", href: F("1e5ZIOdqNLkyZvoUx7xHBsUQwb7PnFtVB"), thumb: "1SGolZ0Or5qoJHPr7ixVwudPVbxvekJWH" },
+  { title: "Business Cards", label: "Print", href: F("13F8bTcMQ0dTnxtYLjBN4mRluOPIWcRo1"), thumb: "1bFtjCROkQq6ArP88N7c9hBhAPC7W6G5a" },
+  { title: "Fliers", label: "Print", href: F("1LmK2qJBVitd4sRkGgTsEH_0s9vRalqTX"), thumb: "1FXsDH1kVC9uvlydOHel9aB6zttPPxgZA" },
+  { title: "Stickers", label: "Illustration", href: F("1vjp05zgOmYCtl7S6s0O72Amnev0X0Ae3"), thumb: "19_Oc7oDb_AHSyBELgHB5xSW3xcGpBLE7" },
+  { title: "Mockups", label: "Presentation", href: F("1EtQcDCibugVHxb8Mrqd3QNSQA-8RfL0U"), thumb: "1hzHjDMbVe7LC60Y4jtSoo0s2x-zrkxmS" },
 ];
 
 /** Video ids (from VIDEOS in studio.ts) shown on the motion page */

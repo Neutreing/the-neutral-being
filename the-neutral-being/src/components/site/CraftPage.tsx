@@ -1,4 +1,5 @@
 import { ArrowDownRight, ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -23,6 +24,20 @@ import { SectionHeading } from "./SectionHeading";
 import { VideoModalProvider } from "./VideoModal";
 import { VideoTile } from "./Work";
 
+function FolderThumb({ id, title }: { id: string; title: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <img
+      src={driveThumb(id, 600)}
+      alt={`${title} preview`}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="mb-5 aspect-[4/3] w-full rounded-2xl border border-border bg-muted object-cover"
+    />
+  );
+}
+
 function FolderGrid({ items }: { items: FolderItem[] }) {
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -35,8 +50,9 @@ function FolderGrid({ items }: { items: FolderItem[] }) {
               rel="noopener noreferrer"
               className="group flex h-full flex-col justify-between rounded-3xl border border-border bg-card p-6 shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-foreground/30 hover:shadow-lift"
             >
+              {item.thumb ? <FolderThumb id={item.thumb} title={item.title} /> : null}
               <span className="eyebrow text-muted-foreground">{item.label}</span>
-              <span className="mt-10 flex items-end justify-between gap-3">
+              <span className={cn("flex items-end justify-between gap-3", item.thumb ? "mt-4" : "mt-10")}>
                 <span className="font-display text-2xl font-extrabold leading-tight">
                   {item.title}
                 </span>
