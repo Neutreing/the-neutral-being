@@ -1,12 +1,13 @@
 import { ArrowUpRight, AudioLines, Globe } from "lucide-react";
 
 import { COVERS, driveThumb } from "@/content/books";
-import { CRAFTS, MOTION_VIDEO_IDS, type Craft } from "@/content/crafts";
+import { CRAFTS, type Craft } from "@/content/crafts";
 import { VIDEOS, driveThumbUrl } from "@/content/studio";
 import { cn } from "@/lib/utils";
 
 import { SectionHeading } from "./SectionHeading";
 
+const MOTION_PREVIEW = "1O-IVviroudhdXR5C0ZHJK6GEO04LWP1B"; // Fear Visuals
 const BRAND_PREVIEW = "1BoFeQQVchBeyEGiwZwJspvk-bHUtGlK-";
 const COVER_PICKS = ["Synthetic Heart", "Blood Oath", "Stories of Lost Souls"];
 
@@ -31,8 +32,11 @@ function Preview({ craft }: { craft: Craft }) {
     return <div className={frame}>{first ? <Photo src={driveThumbUrl(first.id)} /> : null}</div>;
   }
   if (craft.slug === "motion") {
-    const first = MOTION_VIDEO_IDS[0];
-    return <div className={frame}>{first ? <Photo src={driveThumbUrl(first)} /> : null}</div>;
+    return (
+      <div className={frame}>
+        <Photo src={driveThumbUrl(MOTION_PREVIEW)} />
+      </div>
+    );
   }
   if (craft.slug === "brand") {
     return (
