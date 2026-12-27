@@ -1,8 +1,7 @@
 import { ArrowUpRight, Play } from "lucide-react";
-import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { CONTACT, PROJECTS, VIDEOS, VIDEO_FILTERS, type Video } from "@/content/studio";
+import { CONTACT, PROJECTS, VIDEOS, type Video } from "@/content/studio";
 import { cn } from "@/lib/utils";
 
 import { Reveal } from "./Reveal";
@@ -62,9 +61,10 @@ export function VideoTile({ video, featured }: { video: Video; featured?: boolea
   );
 }
 
+const HOME_VIDEO_COUNT = 6;
+
 export function Work() {
-  const [filter, setFilter] = useState<(typeof VIDEO_FILTERS)[number]>("All");
-  const list = VIDEOS.filter((v) => filter === "All" || v.filter === filter);
+  const list = VIDEOS.slice(0, HOME_VIDEO_COUNT);
 
   return (
     <section id="work" className="bg-background py-24 md:py-36">
@@ -76,28 +76,10 @@ export function Work() {
           intro="Sport, commercial, social and motion. Cut, graded and shipped."
         />
 
-        <div role="group" aria-label="Filter videos" className="mt-10 flex flex-wrap gap-2">
-          {VIDEO_FILTERS.map((f) => (
-            <button
-              key={f}
-              type="button"
-              aria-pressed={filter === f}
-              onClick={() => setFilter(f)}
-              className={cn(
-                "rounded-full border px-5 py-2 text-sm font-semibold transition-colors",
-                filter === f
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border hover:border-foreground",
-              )}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {list.map((video, i) => {
-            const featured = !!video.featured && filter === "All";
+            const featured = !!video.featured;
             return (
               <Reveal
                 key={video.id}
@@ -109,6 +91,15 @@ export function Work() {
             );
           })}
         </div>
+
+        <Reveal className="mt-10 flex justify-center">
+          <Button asChild variant="outline" size="xl">
+            <a href="/video">
+              See all video work
+              <ArrowUpRight />
+            </a>
+          </Button>
+        </Reveal>
 
         <Reveal className="mt-20">
           <p className="eyebrow text-muted-foreground">Clients and brands</p>

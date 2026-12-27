@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { ArrowDownRight, ArrowLeft, ArrowUpRight, Check, Play } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import {
   type CraftSlug,
   type FolderItem,
 } from "@/content/crafts";
-import { CONTACT, VIDEOS } from "@/content/studio";
+import { ANIMATION, CONTACT, VIDEOS } from "@/content/studio";
 import { cn } from "@/lib/utils";
 
 import { AudioShelf } from "./AudioShelf";
@@ -63,6 +63,42 @@ function FolderGrid({ items }: { items: FolderItem[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+function AnimationCard() {
+  const href = `https://www.youtube.com/watch?v=${ANIMATION.youtubeId}`;
+  return (
+    <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+      <div>
+        <p className="eyebrow text-muted-foreground">Animation</p>
+        <h3 className="font-display mt-3 text-3xl font-extrabold leading-tight">I animate too.</h3>
+        <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{ANIMATION.intro}</p>
+        <Button asChild variant="hero" size="xl" className="mt-8">
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            Watch on YouTube
+            <ArrowUpRight />
+          </a>
+        </Button>
+      </div>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Watch the cartoon on YouTube"
+        className="group relative block aspect-video overflow-hidden rounded-3xl bg-video-gradient shadow-lift focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
+      >
+        <img
+          src={`https://i.ytimg.com/vi/${ANIMATION.youtubeId}/maxresdefault.jpg`}
+          alt="Cartoon close-up of an angry bald man on a blue background"
+          loading="lazy"
+          className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <span className="absolute bottom-4 left-4 inline-flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lift md:bottom-6 md:left-6 md:size-16">
+          <Play className="size-5 translate-x-0.5 fill-current" />
+        </span>
+      </a>
+    </div>
   );
 }
 
@@ -202,6 +238,7 @@ export function CraftPage({ slug }: { slug: CraftSlug }) {
               ) : slug === "motion" ? (
                 <div className="space-y-14">
                   <VideoGrid ids={MOTION_VIDEO_IDS} />
+                  <AnimationCard />
                   <div>
                     <p className="eyebrow mb-6 text-muted-foreground">More motion, by project</p>
                     <FolderGrid items={MOTION_FOLDERS} />

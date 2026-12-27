@@ -40,7 +40,7 @@ export const CHRISTMAS = {
 export const NAV_LINKS = [
   { label: "Crafts", href: "/#crafts" },
   { label: "Work", href: "/#work" },
-  { label: "Services", href: "/#services" },
+  { label: "Crafts", href: "/#crafts" },
   { label: "Hire", href: "/#hire" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },

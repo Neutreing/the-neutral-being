@@ -18,7 +18,7 @@ export function CraftsGrid() {
         />
         <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {CRAFTS.map((craft, i) => {
-            const href = craft.page ? `/${craft.slug}` : "#services";
+            const href = craft.page ? `/${craft.slug}` : "#contact";
             return (
               <li key={craft.slug}>
                 <Reveal delay={(i % 3) * 80} className="h-full">

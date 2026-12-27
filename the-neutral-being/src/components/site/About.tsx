@@ -22,7 +22,7 @@ export function About() {
         <div>
           <Reveal>
             <p className="eyebrow flex items-center gap-3 text-muted-foreground">
-              <span className="text-foreground">07</span>
+              <span className="text-foreground">04</span>
               <span className="h-px w-10 bg-foreground/30" />
               About
             </p>
@@ -75,6 +75,15 @@ export function About() {
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   The web and automation arm. Sites, workflows and AI agents for growing teams.
                 </p>
+                <a
+                  href="https://theintercontinentalflow.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline"
+                >
+                  theintercontinentalflow.org
+                  <ArrowUpRight className="size-4" />
+                </a>
               </div>
             </Reveal>
             <Reveal delay={200}>
