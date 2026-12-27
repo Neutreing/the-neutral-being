@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 
 import { AudioShelf } from "./AudioShelf";
 import { BookShelf, SampleList } from "./BookShelf";
+import { COVERS, driveThumb } from "@/content/books";
 import { Footer } from "./Footer";
 import { Nav } from "./Nav";
 import { Reveal } from "./Reveal";
@@ -46,6 +47,43 @@ function FolderGrid({ items }: { items: FolderItem[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+function CoverStrip() {
+  const picks = ["Synthetic Heart", "Blood Oath", "The Last Hunt", "Stories of Lost Souls", "The Saber of Delgon", "Taming Her Wild Side"];
+  const items = picks.map((t) => COVERS.find((c) => c.title === t)).filter((c): c is (typeof COVERS)[number] => Boolean(c));
+  return (
+    <div>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <p className="eyebrow text-muted-foreground">Book covers</p>
+        <a
+          href="/writing#work"
+          className="eyebrow inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+        >
+          See all {COVERS.length} covers
+          <ArrowUpRight className="size-4" />
+        </a>
+      </div>
+      <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        {items.map((cover, i) => (
+          <li key={cover.title}>
+            <Reveal delay={(i % 6) * 60}>
+              <a href="/writing#work" className="group block">
+                <img
+                  src={driveThumb(cover.ids[0] ?? "", 500)}
+                  alt={`${cover.title} book cover`}
+                  loading="lazy"
+                  className="aspect-[2/3] w-full rounded-2xl border border-border object-cover shadow-card transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-lift"
+                />
+                <span className="mt-3 block text-sm font-semibold leading-tight">{cover.title}</span>
+                <span className="eyebrow text-muted-foreground">{cover.kind}</span>
+              </a>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -171,7 +209,13 @@ export function CraftPage({ slug }: { slug: CraftSlug }) {
               ) : slug === "audio" ? (
                 <AudioShelf />
               ) : (
-                <FolderGrid items={BRAND_FOLDERS} />
+                <div className="space-y-14">
+                  <CoverStrip />
+                  <div>
+                    <p className="eyebrow mb-6 text-muted-foreground">Brand, logo and print projects</p>
+                    <FolderGrid items={BRAND_FOLDERS} />
+                  </div>
+                </div>
               )}
             </div>
           </div>
