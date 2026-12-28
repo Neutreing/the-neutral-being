@@ -2,7 +2,7 @@ import { ArrowUpRight, AudioLines, Globe } from "lucide-react";
 
 import { COVERS, driveThumb } from "@/content/books";
 import { CRAFTS, type Craft } from "@/content/crafts";
-import { VIDEOS, driveThumbUrl } from "@/content/studio";
+import { VIDEOS, driveThumbUrl, videoThumbUrl } from "@/content/studio";
 import { cn } from "@/lib/utils";
 
 import { SectionHeading } from "./SectionHeading";
@@ -29,12 +29,12 @@ function Preview({ craft }: { craft: Craft }) {
 
   if (craft.slug === "video") {
     const first = VIDEOS[0];
-    return <div className={frame}>{first ? <Photo src={driveThumbUrl(first.id)} /> : null}</div>;
+    return <div className={frame}>{first ? <Photo src={videoThumbUrl(first.id)} /> : null}</div>;
   }
   if (craft.slug === "motion") {
     return (
       <div className={frame}>
-        <Photo src={driveThumbUrl(MOTION_PREVIEW)} />
+        <Photo src={videoThumbUrl(MOTION_PREVIEW)} />
       </div>
     );
   }

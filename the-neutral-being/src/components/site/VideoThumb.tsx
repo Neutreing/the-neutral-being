@@ -1,7 +1,7 @@
 import { Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { driveThumbUrl } from "@/content/studio";
+import { videoThumbUrl } from "@/content/studio";
 import { cn } from "@/lib/utils";
 
 import { useVideoModal } from "./VideoModal";
@@ -39,7 +39,7 @@ export function VideoThumb({
       {!failed ? (
         <img
           ref={imgRef}
-          src={driveThumbUrl(id)}
+          src={videoThumbUrl(id)}
           alt={`Still from ${title}`}
           loading="lazy"
           referrerPolicy="no-referrer"

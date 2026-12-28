@@ -273,6 +273,8 @@ export type Video = {
   tags: string[];
   /** Drive folder with the full files for this project */
   filesHref: string;
+  /** Own preview image in public/media/thumbs. Without one, the Drive thumbnail is used. */
+  thumb?: string;
   featured?: boolean;
 };
 
@@ -290,17 +292,20 @@ export const VIDEOS: Video[] = [
     filesHref: F("1-Q86ysr_PBuKWwEEP3ySHSF8PGEeypl8"),
     featured: true,
   },
-  { id: "10dr040-Dungq6REUfDaJ3iQtYF7G-lsX", title: "Commercial Spot", role: "Video Editor", filter: "Commercial", tags: ["Commercial", "Social Ad"], filesHref: F("1pKULGR3xvn7xbS4hqqSdPLTMffmKZtVN") },
+  { id: "10dr040-Dungq6REUfDaJ3iQtYF7G-lsX", title: "Commercial Spot", role: "Video Editor", filter: "Commercial", tags: ["Commercial", "Social Ad"], filesHref: F("1pKULGR3xvn7xbS4hqqSdPLTMffmKZtVN"), thumb: "/media/thumbs/commercial-spot.jpg" },
   { id: "1d5QDW1bQ0yCQo-brVrSWqKoSyyoUGzXj", title: "30s Commercial", role: "Video Editor", filter: "Commercial", tags: ["Commercial", "30s", "Social Ad"], filesHref: F("1pKULGR3xvn7xbS4hqqSdPLTMffmKZtVN") },
   { id: "1DmTYlaN-sTJF_8DwULkd9cf7o56m0kJO", title: "BMA", role: "Video Editor", filter: "Commercial", tags: ["Commercial", "Social Ad"], filesHref: F("1pKULGR3xvn7xbS4hqqSdPLTMffmKZtVN") },
-  { id: "1A4jwBisCO6-TV48pHeTf_EU9uqru068D", title: "Stella", role: "Video Editor", filter: "Social", tags: ["Social", "Ad"], filesHref: F("1pKULGR3xvn7xbS4hqqSdPLTMffmKZtVN") },
-  { id: "1HXz4Ie2P9vGQsALB22Wh4nIHig0SlRwK", title: "Nestment", role: "Motion Designer", filter: "Motion", tags: ["Motion", "Graphics"], filesHref: F("1v7fPqNlR7vCqmqH1aO1tIXNuZ0VMFjiI") },
-  { id: "1jgPMp_ULH_znIdmm0ZgEpUM_AodjA0yE", title: "All Thins", role: "Motion Designer", filter: "Motion", tags: ["Motion", "Graphics"], filesHref: F("1vHJadwelnRb4Hq0hiBVfZp3rCMlM3V-5") },
-  { id: "1O-IVviroudhdXR5C0ZHJK6GEO04LWP1B", title: "Fear Visuals", role: "Video Editor and Motion Designer", filter: "Music", tags: ["Lyric Video", "Motion"], filesHref: F("1XSy0HYH94LYfb19XMgmracBfWW8O7T91") },
+  { id: "1A4jwBisCO6-TV48pHeTf_EU9uqru068D", title: "Stella", role: "Video Editor", filter: "Social", tags: ["Social", "Ad"], filesHref: F("1pKULGR3xvn7xbS4hqqSdPLTMffmKZtVN"), thumb: "/media/thumbs/stella.jpg" },
+  { id: "1HXz4Ie2P9vGQsALB22Wh4nIHig0SlRwK", title: "Nestment", role: "Motion Designer", filter: "Motion", tags: ["Motion", "Graphics"], filesHref: F("1v7fPqNlR7vCqmqH1aO1tIXNuZ0VMFjiI"), thumb: "/media/thumbs/nestment.jpg" },
+  { id: "1jgPMp_ULH_znIdmm0ZgEpUM_AodjA0yE", title: "AllThings", role: "Motion Designer", filter: "Motion", tags: ["Motion", "Graphics"], filesHref: F("1vHJadwelnRb4Hq0hiBVfZp3rCMlM3V-5"), thumb: "/media/thumbs/allthings.jpg" },
+  { id: "1O-IVviroudhdXR5C0ZHJK6GEO04LWP1B", title: "Fear Visuals", role: "Video Editor and Motion Designer", filter: "Music", tags: ["Lyric Video", "Motion"], filesHref: F("1XSy0HYH94LYfb19XMgmracBfWW8O7T91"), thumb: "/media/thumbs/fear-visuals.jpg" },
   { id: "1RYyj9R7qlOyF6FUS-djEEzKAcaC3SFkS", title: "Time Is Money", role: "Video Editor", filter: "Music", tags: ["Music Video"], filesHref: F("1c3uHsetOeVx508JpYR38xOJXxgYiwIM-") },
   { id: "1utnSPJrIzdZlaxoZvyKcq4EWd8XLp7IT", title: "Video Game Edit", role: "Video Editor", filter: "Gaming", tags: ["Gaming", "Final Cut"], filesHref: F("1yqdlrghOTFFcXZmUCQZDZkDG3tGgj0g-") },
-  { id: "1GxIsx6zceTONxWYNc5Vy0wwkkM5_PCal", title: "UGC Promo", role: "Video Editor", filter: "Social", tags: ["UGC", "Social"], filesHref: F("1S4VEzsHJwG7TLS5krlR45aaO4Pnnsx9g") },
+  { id: "1GxIsx6zceTONxWYNc5Vy0wwkkM5_PCal", title: "UGC Promo", role: "Video Editor", filter: "Social", tags: ["UGC", "Social"], filesHref: F("1S4VEzsHJwG7TLS5krlR45aaO4Pnnsx9g"), thumb: "/media/thumbs/ugc-promo.jpg" },
 ];
 
 export const drivePreviewUrl = (id: string) => `https://drive.google.com/file/d/${id}/preview`;
 export const driveThumbUrl = (id: string) => `https://drive.google.com/thumbnail?id=${id}&sz=w1000`;
+/** Preview image for a video: its own thumb if it has one, otherwise the Drive thumbnail. */
+export const videoThumbUrl = (id: string) =>
+  VIDEOS.find((v) => v.id === id)?.thumb ?? driveThumbUrl(id);
