@@ -121,6 +121,7 @@ export const craftHead = (slug: CraftSlug) => {
   const c = craftBySlug(slug);
   const title = `${c.name} | The Neutral Being`;
   const description = `${c.intro} By Precious John Oloye, The Neutral Being, Ibadan, Nigeria. Clients worldwide.`;
+  const url = `https://theneutralbeing.com/${slug}`;
   return {
     meta: [
       { title },
@@ -128,6 +129,7 @@ export const craftHead = (slug: CraftSlug) => {
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: url },
       {
         property: "og:image",
         content: "https://theneutralbeing.com/portrait.jpg",
@@ -136,6 +138,7 @@ export const craftHead = (slug: CraftSlug) => {
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
+    links: [{ rel: "canonical", href: url }],
   };
 };
 
