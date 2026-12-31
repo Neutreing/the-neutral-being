@@ -300,6 +300,7 @@ export const VIDEOS: Video[] = [
     tags: ["Sports", "Campaign"],
     filesHref: F("1-Q86ysr_PBuKWwEEP3ySHSF8PGEeypl8"),
   },
+  { id: "1do9_1GQACOwWEJCuFr4aTnIdCwX4EY43", title: "Drift Cold Brew", role: "AI Video Creator and Editor", filter: "Commercial", tags: ["AI Ad", "Higgsfield", "ElevenLabs"], filesHref: F("1jpk3_UZsdKDNnyA64qKNbX7U1FbCriEX"), thumb: "/media/thumbs/drift-cold-brew.jpg" },
   { id: "10dr040-Dungq6REUfDaJ3iQtYF7G-lsX", title: "Commercial Spot", role: "Video Editor", filter: "Commercial", tags: ["Commercial", "Social Ad"], filesHref: F("1pKULGR3xvn7xbS4hqqSdPLTMffmKZtVN"), thumb: "/media/thumbs/commercial-spot.jpg" },
   { id: "1d5QDW1bQ0yCQo-brVrSWqKoSyyoUGzXj", title: "30s Commercial", role: "Video Editor", filter: "Commercial", tags: ["Commercial", "30s", "Social Ad"], filesHref: F("1pKULGR3xvn7xbS4hqqSdPLTMffmKZtVN") },
   { id: "1A4jwBisCO6-TV48pHeTf_EU9uqru068D", title: "Stella", role: "Video Editor", filter: "Social", tags: ["Social", "Ad"], filesHref: F("1pKULGR3xvn7xbS4hqqSdPLTMffmKZtVN"), thumb: "/media/thumbs/stella.jpg" },
